@@ -1,0 +1,8 @@
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://mashinnovateai.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://mashinnovateai.com%{REQUEST_URI} [R=301,L]
+RewriteRule ^(README\.md|CNAME)$ - [R=404,L]
+RewriteRule ^\.git - [R=404,L]
