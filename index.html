@@ -122,7 +122,7 @@ footer{border-top:2px solid var(--line);padding-block:26px;font-size:15px}footer
 </style>
 <section class="band" id="contact"><div class="in talk"><div><h2>Tell us about your data</h2>
 <dl><dt>Email</dt><dd><a href="mailto:moshemash@mashinnovateai.com">moshemash@mashinnovateai.com</a></dd><dt>Phone</dt><dd><a href="tel:+14126261676">+1 412-626-1676</a></dd><dt>Office hours</dt><dd>Monday to Friday, 9 a.m. to 8 p.m. Eastern</dd><dt>Location</dt><dd>Pittsburgh, PA</dd></dl></div>
-<form id="form"><label for="fname">Name<input id="fname" name="name" autocomplete="name" required></label><label for="femail">Email<input id="femail" name="email" type="email" autocomplete="email" required></label><label for="fmsg">What would you like to solve?<textarea id="fmsg" name="message" required></textarea></label><button class="btn">Write the email</button><p id="note" role="status">This opens a ready-to-send message in your email app.</p></form></div></section>
+<form id="form"><label for="fname">Name<input id="fname" name="name" autocomplete="name" required></label><label for="femail">Email<input id="femail" name="email" type="email" autocomplete="email" required></label><label for="fmsg">What would you like to solve?<textarea id="fmsg" name="message" required></textarea></label><div style="display:none" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><button class="btn">Send message</button><p id="note" role="status">We’ll reply to the email address you enter.</p></form></div></section>
 </main>
 <footer><div class="in"><span>© 2026 MashInnovateAI. All rights reserved.</span><a href="#top">Back to top</a></div></footer>
 
@@ -139,12 +139,26 @@ $('flow').innerHTML=rows.map(([y,end,dots,inner],i)=>{
 const ids=['fname','femail','fmsg'],hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:ids.map(i=>$(i).value)}));
 hot?.ready?.(d=>{d?.v?.forEach((v,i)=>{if(v)$(ids[i]).value=v})});
-$('form').addEventListener('submit',e=>{
+$('form').addEventListener('submit', ...) block with this.
+   It uses the page's own $ and ids. */
+$('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const empty=ids.find(i=>!$(i).value.trim());if(empty){$(empty).value='';$(empty).reportValidity();return}
-  const [n,m,t]=ids.map(i=>$(i).value.trim());
-  location.href=`mailto:moshemash@mashinnovateai.com?subject=${encodeURIComponent('Website inquiry from '+n)}&body=${encodeURIComponent(t+'\n\n'+n+'\n'+m)}`;
-  $('note').textContent='If your email app didn’t open, write to moshemash@mashinnovateai.com.';
+  const btn=$('form').querySelector('button');if(btn.disabled)return;
+  const typed=ids.map(i=>$(i).value),[n,m,t]=typed.map(v=>v.trim());
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),15000);
+  btn.disabled=true;$('note').textContent='Sending…';
+  try{
+    const r=await fetch('/send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,email:m,message:t,website:$('form').elements.website?.value||''}),signal:stop.signal});
+    if(!r.ok||(await r.json())?.ok!==true)throw 0;
+    // Clear only what was sent, not anything typed since
+    ids.forEach((i,k)=>{if($(i).value===typed[k])$(i).value=''});
+    $('note').textContent='Thank you. Your message was sent.';
+  }catch{
+    // Any failure: the text stays in the form and the visitor's email app opens instead
+    $('note').textContent='The form could not send your message. If your email app didn’t open, write to moshemash@mashinnovateai.com. Your text is still here.';
+    location.href=`mailto:moshemash@mashinnovateai.com?subject=${encodeURIComponent('Website inquiry from '+n)}&body=${encodeURIComponent(t+'\n\n'+n+'\n'+m)}`;
+  }finally{clearTimeout(timer);btn.disabled=false}
 });
 }
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

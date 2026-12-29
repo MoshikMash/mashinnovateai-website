@@ -20,6 +20,6 @@ Then open http://localhost:8000.
 
 ## Good to know
 
-- The contact form opens the visitor's email app. It does not send messages by itself yet.
+- `send.php` delivers contact form messages by email. If it fails, the form opens the visitor's email app instead.
 - The paper PDFs are hosted on moshemash.com.
 - Colors are set once, at the top of `index.html`, for light and dark mode.
