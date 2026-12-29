@@ -74,10 +74,11 @@ nav{display:flex;gap:clamp(4px,1.6vw,18px);align-items:center}nav a{font-weight:
 
 <style>
 .papers{margin-top:clamp(32px,4vw,56px)}
-.papers canvas{display:block;width:100%;height:230px}.papers article{display:grid;grid-template-columns:240px minmax(0,1.1fr) minmax(0,1fr);gap:12px 40px;align-items:center;padding-block:18px;border-top:2px solid var(--ink)}
+.papers canvas{display:block;width:100%;height:290px}.papers article{display:grid;grid-template-columns:320px minmax(0,1.1fr) minmax(0,1fr);gap:12px 40px;align-items:center;padding-block:18px;border-top:2px solid var(--ink)}
 .papers h3{font-size:clamp(23px,2.6vw,30px)}.papers small{display:block;font-size:15px;margin-top:10px}
 .papers a{display:inline-block;font-weight:600;padding:10px 20px 10px 0}
-@media(max-width:760px){.papers article{grid-template-columns:minmax(0,1fr);padding-bottom:28px}}
+@media(max-width:1000px){.papers article{grid-template-columns:280px minmax(0,1fr)}.papers canvas{grid-row:1/3}}
+@media(max-width:640px){.papers canvas{grid-row:auto}.papers article{grid-template-columns:minmax(0,1fr);padding-bottom:28px}}
 </style>
 <section class="band" id="research"><div class="in"><h2>Our methods are peer reviewed</h2>
 <div class="papers">
