@@ -34,7 +34,7 @@ const pic=(w,h,paint)=>{const c=document.createElement('canvas');c.width=w;c.hei
 const type=(x,s,px,a,b,c='#04191c')=>{x.font=`800 ${px}px 'Libre Franklin',Arial,sans-serif`;x.fillStyle=c;x.fillText(s,a,b)};
 const pill=(x,l,t,w,h,r,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(l+r,t);x.arcTo(l+w,t,l+w,t+h,r);x.arcTo(l+w,t+h,l,t+h,r);x.arcTo(l,t+h,l,t,r);x.arcTo(l,t,l+w,t,r);x.fill()};
 const flat=(g,p,w,h,x,y,z)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:p.map,transparent:true}));o.position.set(x,y,z);g.add(o);return o};
-const tag=(g,text,x,y,z,w=.8,c='#ffffff',ink='#04191c')=>{const o=new THREE.Sprite(new THREE.SpriteMaterial({map:pic(256,120,(q,W,H)=>{pill(q,4,4,W-8,H-8,40,'#04191c');pill(q,11,11,W-22,H-22,34,c);type(q,text,66,W/2,H/2+4,ink)}).map,depthTest:false}));o.scale.set(w,w*120/256,1);o.position.set(x,y,z);o.renderOrder=5;g.add(o);return o};
+const tag=(g,text,x,y,z,w=.8,c='#ffffff',ink='#04191c')=>{const o=new THREE.Sprite(new THREE.SpriteMaterial({map:pic(256,120,(q,W,H)=>{pill(q,4,4,W-8,H-8,40,'#04191c');pill(q,11,11,W-22,H-22,34,c);type(q,text,text.length>5?52:62,W/2,H/2+4,ink)}).map,depthTest:false}));o.scale.set(w,w*120/256,1);o.position.set(x,y,z);o.renderOrder=5;g.add(o);return o};
 const person=(g,m,x,y,z,s=1)=>{const q=new THREE.Group();add(q,new THREE.CylinderGeometry(.13,.27,.6,28),m,0,.3,0);ball(q,.2,m,0,.78,0);q.position.set(x,y,z);q.scale.setScalar(s);g.add(q);return q};
 const ease=t=>t*t*(3-2*t),wave=(t,s=1)=>ease((1-Math.cos(t*s))/2);
 
@@ -54,7 +54,7 @@ head(g){
   const rows=[[269,474,[[421,6.5],[474,9]]],[283,457,[[457,7]]],[298,425,[[439,5.5],[453,7],[507,9.5]],[453,507]],[319,469,[[469,9.5],[491,6.5]]],[341,424,[[438,6.5],[460,9.5],[513,9.5]],[460,513]],[363,496,[[420,7],[496,9.5]]],[382,426,[[440,6],[458,9],[512,9.5]],[458,512]]];
   const run=[],F=.28;
   rows.forEach(([y,end,dots,inner],i)=>{
-    const s=i%2?-15:-3.2-(i*1.3)%2.6;
+    const s=i%2?-34:-3.2-(i*1.3)%2.6;
     rod(front,[s,Y(y),F],[X(end),Y(y),F],.055,M.ink);
     if(inner)rod(front,[X(inner[0]),Y(y),F],[X(inner[1]),Y(y),F],.055,M.ink);
     if(!(i%2))ball(front,.14,M.ink,s,Y(y),F);
@@ -62,7 +62,7 @@ head(g){
     if(i%2)for(let k=0;k<4;k++)run.push([ball(front,.1,M.white,0,Y(y),F),X(end),k*3.5+i]);
   });
   layer.slice(0,4).forEach((l,j)=>[285,320,352,384].forEach((y,i)=>{
-    const s=(i+j)%2?-15:-3-((i*2+j*3)%4)*.8,yy=Y(y)-j*.07;
+    const s=(i+j)%2?-34:-3-((i*2+j*3)%4)*.8,yy=Y(y)-j*.07;
     rod(l,[s,yy,.36],[-.85,yy,.36],.045,M.ink);
     if((i+j)%2)for(let k=0;k<3;k++)run.push([ball(l,.08,M.white,0,yy,.36),-.85,k*4.6+i*2+j]);else ball(l,.12,M.ink,s,yy,.36);
   }));
