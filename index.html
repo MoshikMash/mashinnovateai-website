@@ -139,8 +139,6 @@ $('flow').innerHTML=rows.map(([y,end,dots,inner],i)=>{
 const ids=['fname','femail','fmsg'],hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:ids.map(i=>$(i).value)}));
 hot?.ready?.(d=>{d?.v?.forEach((v,i)=>{if(v)$(ids[i]).value=v})});
-$('form').addEventListener('submit', ...) block with this.
-   It uses the page's own $ and ids. */
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const empty=ids.find(i=>!$(i).value.trim());if(empty){$(empty).value='';$(empty).reportValidity();return}
