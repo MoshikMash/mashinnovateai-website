@@ -6,9 +6,8 @@ Single-page website for MashInnovateAI (mashinnovateai.com). Plain HTML, CSS and
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | All text, styles and page structure, plus the contact form and rent tool controls |
+| `index.html` | All text, styles and page structure, plus the contact form |
 | `scene.js` | The 3D models and their animation (Three.js r128, loaded from cdnjs) |
-| `rent.js` | The rent-division method used by the "Try our research" tool |
 | `moshe.jpg` | Founder photo |
 
 ## Run it locally

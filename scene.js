@@ -71,15 +71,6 @@ head(g){
     dust.instanceMatrix.needsUpdate=true;
   };
 },
-// Three rooms as houses: height is the price, colour is the person
-rent(g){
-  const own=['#22bcc3','#ff6242','#ffffff'].map(c=>mat({color:new THREE.Color(c).convertSRGBToLinear()})),dark=mat({color:0x05181b}),pale=mat({color:0x9fd6d8});
-  const h=[0,1,2].map(()=>{const q=new THREE.Group();g.add(q);const body=cube(q,1,1,.95,own[0]),roof=add(q,new THREE.ConeGeometry(.86,.5,4),pale);roof.rotation.y=Math.PI/4;cube(q,.24,.42,.08,dark,0,-1.29,.47);const win=[-.26,.26].map(x=>cube(q,.2,.2,.06,dark,x,0,.47));return {q,body,roof,win,s:.2}});
-  return (t,v)=>{const d=window.rentDeal;if(d)h.forEach((o,i)=>{
-    const goal=.75+Math.max(0,d[i].part)*3;o.s=still?goal:o.s+(goal-o.s)*.1;o.body.material=own[d[i].who];
-    o.body.scale.y=o.s;o.body.position.y=-1.5+o.s/2;o.roof.position.y=-1.5+o.s+.25;o.win.forEach(w=>w.position.y=-1.5+o.s-.26);
-    o.q.position.x=(i-1)*v.wide/3;o.q.rotation.y=.38+.12*Math.sin(t*.7+i)})};
-},
 // A stack of pages; the right one slides out
 docs(g){
   const o=[];for(let i=0;i<9;i++){const p=new THREE.Group();g.add(p);const hit=i==5;add(p,soft(1.7,.07,2.1,.025),hit?M.coral:M.page);
@@ -141,12 +132,12 @@ stairs(g){
 }};
 
 const views=[...document.querySelectorAll('canvas[data-m]')].map(c=>{
-  const scene=new THREE.Scene(),g=new THREE.Group(),hero=c.dataset.m=='head',flat=c.dataset.m=='rent';scene.environment=env;
+  const scene=new THREE.Scene(),g=new THREE.Group(),hero=c.dataset.m=='head';scene.environment=env;
   scene.add(g,new THREE.HemisphereLight(0xffffff,0x9fc7ca,.12));
   const sun=new THREE.DirectionalLight(0xffffff,.95);sun.position.set(3,6,7);sun.castShadow=true;
   sun.shadow.mapSize.set(hero?2048:512,hero?2048:512);const S=sun.shadow.camera,e=hero?5:3;S.left=S.bottom=-e;S.right=S.top=e;S.far=20;sun.shadow.bias=-.0008;sun.shadow.normalBias=.03;scene.add(sun);
   if(!hero){const f=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:.22}));f.rotation.x=-Math.PI/2;f.position.y=-1.52;f.receiveShadow=true;scene.add(f)}
-  const v={c,x:c.getContext('2d'),scene,g,hero,flat,age:0,scroll:0,cam:new THREE.PerspectiveCamera(28,1,.1,80),step:models[c.dataset.m](g),on:false,spin:0,tilt:0,vx:0,drag:null};
+  const v={c,x:c.getContext('2d'),scene,g,hero,age:0,scroll:0,cam:new THREE.PerspectiveCamera(28,1,.1,80),step:models[c.dataset.m](g),on:false,spin:0,tilt:0,vx:0,drag:null};
   c.addEventListener('pointerdown',ev=>{v.drag=[ev.clientX,ev.clientY];c.setPointerCapture(ev.pointerId)});
   c.addEventListener('pointermove',ev=>{if(!v.drag)return;v.vx=(ev.clientX-v.drag[0])*.008;v.spin+=v.vx;v.tilt=Math.max(-.6,Math.min(.6,v.tilt+(ev.clientY-v.drag[1])*.005));v.drag=[ev.clientX,ev.clientY];dirty=true});
   for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>v.drag=null);
@@ -156,16 +147,16 @@ const seen=new IntersectionObserver(es=>{es.forEach(e=>{views.find(v=>v.c==e.tar
 views.forEach(v=>seen.observe(v.c));
 addEventListener('resize',()=>dirty=true);
 
-let W=0,H=0,sharp=1;window.redraw3d=()=>dirty=true;
+let W=0,H=0,sharp=1;
 const draw=(v,t)=>{
   const q=Math.min(devicePixelRatio||1,v.hero?1.75:2)*sharp,w=Math.round(v.c.clientWidth*q),h=Math.round(v.c.clientHeight*q);if(!w||!h)return;
   if(v.c.width!=w||v.c.height!=h){v.c.width=w;v.c.height=h}
   if(w>W||h>H){W=Math.max(W,w);H=Math.max(H,h);gl.setSize(W,H,false)}
   const a=w/h,tall=v.hero?4.3:3.5,need=Math.max(tall,(v.hero?4:3.5)/a),dist=need/2/Math.tan(14*Math.PI/180);
   v.cam.aspect=a;v.cam.position.set(0,v.hero?0:dist*.34,dist);v.cam.lookAt(0,0,0);v.cam.updateProjectionMatrix();
-  v.wide=need*a;v.step(t,v);
-  if(!v.drag){v.vx*=.94;v.spin+=v.vx;if((v.hero||v.flat)&&!still){v.spin*=.985;v.tilt*=.985}}
-  v.g.rotation.set((v.hero?.1:0)+v.tilt,v.flat?v.spin:v.hero?-.62-v.scroll*.35+.2*Math.sin(t*.45)+v.spin:.55+t*.22+v.spin,0);
+  v.step(t,v);
+  if(!v.drag){v.vx*=.94;v.spin+=v.vx;if(v.hero&&!still){v.spin*=.985;v.tilt*=.985}}
+  v.g.rotation.set((v.hero?.1:0)+v.tilt,v.hero?-.62-v.scroll*.35+.2*Math.sin(t*.45)+v.spin:.55+t*.22+v.spin,0);
   if(v.hero)v.g.position.x=a>1.3?need*a*.2:.15;
   gl.setViewport(0,0,w,h);gl.setScissor(0,0,w,h);gl.setScissorTest(true);gl.clear();gl.render(v.scene,v.cam);
   v.x.clearRect(0,0,w,h);v.x.drawImage(gl.domElement,0,H-h,w,h,0,0,w,h);
