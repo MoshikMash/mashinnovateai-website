@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MashInnovateAI | AI and data consulting</title>
+<meta name="claude:search" content="Business website for MashInnovateAI, an AI and data consultancy in Pittsburgh, in 3D. Visitors turn a layered 3D head fed by data lines, see a moving 3D model for each service and paper, split a rent fairly with a live tool based on published research, meet the founder and write a message. Teal and coral, single page. Also: 3D homepage, WebGL landing page, consulting site.">
+<meta name="description" content="AI and data consulting in Pittsburgh. Work directly with Dr. Moshe Mash on text and document AI, AI assistants and agents, and data analysis.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--tube:light-dark(#0b2a2f,#dff7f7);--solid:light-dark(#22a9b0,#1fa3aa);--teal:light-dark(#35c5cb,#07363b);--bg:light-dark(#fff,#04191c);--ink:light-dark(#04191c,#e6fafa);--coral:light-dark(#ff6a4d,#f0593c);--btn:light-dark(#04191c,#e6fafa);--btnink:light-dark(#fff,#04191c);--line:light-dark(#04191c2e,#e6fafa33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Libre Franklin',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,68px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:23px;line-height:1.2}
+a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}.band{padding-block:clamp(56px,8vw,104px)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:0;border-radius:99px;background:var(--btn);color:var(--btnink);font:600 17px 'Libre Franklin',Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--coral);color:#04191c}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--teal)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.name{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;gap:clamp(4px,1.6vw,18px);align-items:center}nav a{font-weight:600;font-size:16px;text-decoration:none;padding:10px 6px}nav a:hover{text-decoration:underline}
+@media(max-width:620px){header{position:static}header .in{flex-wrap:wrap;gap:0;padding-top:14px}nav{width:100%;justify-content:space-between}nav a{padding:10px 0}}
+.hero{background:var(--teal);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:clamp(28px,5vw,64px)}
+.hero p{font-size:18px;margin-bottom:20px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.art{display:block;width:100%;height:clamp(290px,46vw,540px);margin-top:20px}
+#head3d{position:relative}#head3d canvas{display:none;width:100%;height:clamp(330px,50vw,600px)}#head3d.live canvas{display:block}#head3d.live svg,#head3d small{display:none}#head3d.live small{display:block;position:absolute;left:max(5vw,18px);bottom:16px;font-size:15px}
+.nogl canvas[data-m]{display:none!important}.nogl .steps .top,.nogl .steps article:not(.top){display:block}.nogl .top{padding:28px!important}.nogl .papers article{grid-template-columns:minmax(0,1fr)}canvas[data-m]{cursor:grab;touch-action:pan-y}canvas[data-m]:active{cursor:grabbing}canvas:focus-visible{outline:3px solid var(--coral);outline-offset:-6px}
+.art .l{stroke:var(--ink);stroke-width:5.5;stroke-linecap:round;fill:none}.art .d{fill:var(--ink)}
+.art .p{fill:#fff;animation:go 7s linear infinite}@keyframes go{from{transform:translateX(-420px)}to{transform:none}}
+</style>
+<header><div class="in"><a class="name" href="#top">MashInnovateAI</a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#research">Research</a><a href="#founder">Founder</a><a href="#contact">Contact</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="in">
+<h1>Unlock your data with confidence</h1>
+<div><p>Dr. Moshe Mash analyzes complex data and builds AI tools around the way your organization works. You work with him directly.</p><a class="btn" href="#contact">Start a conversation</a></div></div>
+<div id="head3d"><canvas data-m="head" tabindex="0" role="img" aria-label="3D version of the MashInnovateAI logo: a layered head with lines of data flowing into it. Arrow keys turn it."></canvas><small>Drag to turn</small>
+<svg class="art" viewBox="60 246 520 192" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Lines of data flowing into the profile of a face, from the MashInnovateAI logo">
+<path fill="var(--coral)" d="M474 269C505 269 529 282 530 305V325C530 338 544 345 544 352C544 357 535 357 535 361L537 367L533 372L535 378L530 383C533 392 530 399 522 398C505 396 490 400 486 417C452 412 424 380 424 338C424 298 444 269 474 269Z"/>
+<g id="flow"></g>
+<path class="l" stroke-linejoin="round" d="M474 269C505 269 529 282 530 305V325C530 338 544 345 544 352C544 357 535 357 535 361L537 367L533 372L535 378L530 383C533 392 530 399 522 398C505 396 490 400 486 417"/><circle class="d" cx="486" cy="417" r="9.5"/>
+</svg></div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;margin-top:clamp(20px,3vw,36px)}
+.steps canvas{display:block;width:100%;height:clamp(200px,22vw,270px);margin-bottom:10px}.steps p{margin-top:10px}
+.top{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:32px;background:var(--teal);border-radius:16px;padding:20px 32px 20px 12px}
+.top canvas{grid-row:1/5;height:100%;min-height:290px;margin:0}.top h3{grid-row:2;font-size:clamp(26px,3vw,36px);line-height:1.08}.top p{grid-row:3;font-size:18px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr);gap:18px}.steps article:not(.top){display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px}.steps article:not(.top) canvas{grid-row:1/3;height:150px;margin:0}.steps article:not(.top) h3{padding-top:14px}.top{grid-column:auto;display:block;padding:12px 22px 26px}.top canvas{height:240px;min-height:0}}
+</style>
+<section class="band" id="services"><div class="in"><h2>From raw data to a tool your team relies on</h2>
+<div class="steps">
+<article class="top"><canvas data-m="docs" aria-hidden="true"></canvas><h3>Text and document AI</h3><p>Search, sort and extract information from large collections of documents. Language is where our research runs deepest.</p></article>
+<article><canvas data-m="bars" aria-hidden="true"></canvas><h3>AI strategy and data analysis</h3><p>Find where AI is worth using, and what your data can support.</p></article>
+<article><canvas data-m="agent" aria-hidden="true"></canvas><h3>AI assistants and agents</h3><p>Tools that answer from your own documents or carry out multi-step tasks.</p></article>
+<article><canvas data-m="people" aria-hidden="true"></canvas><h3>AI testing with real users</h3><p>Check that a system is accurate, and that people can work with it.</p></article>
+<article><canvas data-m="orbit" aria-hidden="true"></canvas><h3>Ongoing support</h3><p>Dedicated help that keeps your AI tools running smoothly after launch.</p></article>
+</div></div></section>
+
+<style>
+.who{background:var(--coral);color:#04191c}.who .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.who p+p{margin-top:14px}.who a{font-weight:600}@media(max-width:760px){.who .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="who band"><div class="in"><h2>We work with software providers, AI companies and drug development firms</h2>
+<div><p>We team up with consultants and organizations in biology, pharmacy, AI and other fields.</p><p>Client work stays private, so we don’t publish testimonials. We’re happy to connect you with past customers instead. <a href="#contact">Ask for a reference</a></p></div></div></section>
+
+<style>
+.papers{margin-top:clamp(32px,4vw,56px)}
+.papers canvas{display:block;width:100%;height:230px}.papers article{display:grid;grid-template-columns:240px minmax(0,1.1fr) minmax(0,1fr);gap:12px 40px;align-items:center;padding-block:18px;border-top:2px solid var(--ink)}
+.papers h3{font-size:clamp(23px,2.6vw,30px)}.papers small{display:block;font-size:15px;margin-top:10px}
+.papers a{display:inline-block;font-weight:600;padding:10px 20px 10px 0}
+@media(max-width:760px){.papers article{grid-template-columns:minmax(0,1fr);padding-bottom:28px}}
+</style>
+<section class="band" id="research"><div class="in"><h2>Our methods are peer reviewed</h2>
+<div class="papers">
+<article><canvas data-m="words" aria-hidden="true"></canvas><div><h3>Gendered Words and Patent Grant Rates: A Textual Analysis</h3><small>Northwestern Journal of Technology and Intellectual Property, 2026</small></div>
+<div><p>Language AI read patent applications and found that writing style predicts whether a patent is granted better than the inventor’s gender or the subject keywords.</p><a href="https://moshemash.com/papers/Gendered%20Words%20and%20Patent%20Grant%20Rates_%20A%20Textual%20Analysis.pdf">Read the paper</a><a href="https://scholarlycommons.law.northwestern.edu/njtip/vol23/iss3/2/">Publisher page</a></div></article>
+<article><canvas data-m="house" aria-hidden="true"></canvas><div><h3>Which Is the Fairest (Rent Division) of Them All?</h3><small>Journal of the ACM, 2017</small><small><strong>Best Paper Award</strong> for the <a style="padding:0" href="https://dl.acm.org/doi/10.1145/2940716.2940724">ACM EC 2016 version</a>. Communications of the ACM Research Highlight, 2018</small></div>
+<div><p>How should housemates split rooms and rent? The method we identified has been running on the fair-division site Spliddit since April 2015.</p><a href="https://moshemash.com/papers/JACM16.pdf">Read the paper</a><a href="#try">Try it live</a><a href="https://doi.org/10.1145/3131361">Publisher page</a></div></article>
+<article><canvas data-m="players" aria-hidden="true"></canvas><div><h3>Human-Computer Coalition Formation in Weighted Voting Games</h3><small>ACM Transactions on Intelligent Systems and Technology, 2020</small></div>
+<div><p>An AI agent that negotiates with people, using game theory and a model that predicts how they behave.</p><a href="https://moshemash.com/papers/ACM_TIST20.pdf">Read the paper</a><a href="https://doi.org/10.1145/3408294">Publisher page</a></div></article>
+<article><canvas data-m="stairs" aria-hidden="true"></canvas><div><h3>Predicting Data Scientist Stuckness During the Development of Machine Learning Classifiers</h3><small>IEEE VL/HCC, 2022</small></div>
+<div><p>A model that spots when a data scientist is getting stuck, early enough to step in and help.</p><a href="https://moshemash.com/papers/Predicting%20Data%20Scientist%20Stuckness%20During%20the%20Development%20of%20Machine%20Learning%20Classifiers.pdf">Read the paper</a><a href="https://doi.org/10.1109/VL/HCC53370.2022.9833124">Publisher page</a></div></article>
+</div>
+<style>.go{border-top:2px solid var(--ink);padding-top:30px}</style>
+<div class="go" id="publications"><a class="btn" href="https://moshemash.com/publications.html">See all of Dr. Moshe Mash’s publications</a></div>
+</div></section>
+
+<style>
+.try{background:#0b2a2f;color:#e6fafa}.try h2+p{max-width:62ch;margin-top:16px}
+.try .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(28px,5vw,72px);margin-top:36px;align-items:center}
+.try fieldset{border:0;padding:0;margin:0 0 22px}.try legend{font-weight:800;font-size:20px;padding:0 0 4px}.try legend::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:9px}
+.try label{display:grid;grid-template-columns:104px minmax(0,1fr) 62px;gap:12px;align-items:center;font-weight:400;min-height:44px}.try output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.try input{min-height:0;height:44px;padding:0;border:0;background:none;accent-color:var(--c);cursor:pointer}
+.try canvas{display:block;width:100%;height:clamp(260px,32vw,400px)}
+#deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}#deal b{display:block;font-size:clamp(25px,3.2vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--c)}#deal span{display:block;font-size:15px}
+.try .so{margin-top:22px;text-align:center;font-weight:600}.try small{display:block;font-size:14px;margin-top:6px;text-align:center}
+@media(max-width:800px){.try .two{grid-template-columns:minmax(0,1fr)}.try .show{order:-1}}
+</style>
+<section class="try band" id="try"><div class="in"><h2>Try our research: split a rent fairly</h2>
+<p>Move the sliders to say what each room is worth to each person. The method from our Journal of the ACM paper assigns the rooms and sets the prices.</p>
+<div class="two"><form id="rent" onsubmit="return false"></form>
+<div class="show"><canvas data-m="rent" aria-hidden="true"></canvas><div id="deal" aria-live="polite"></div><p class="so">At these prices, nobody would rather have someone else’s room.</p><small>Example housemates and values. Taller house, higher price.</small></div></div></div></section>
+
+<style>
+.team{background:var(--teal)}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,72px);margin-top:clamp(32px,4vw,56px)}
+.duo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 50%;border-radius:12px;margin-bottom:22px}
+.duo b{display:block;font-weight:600;margin:6px 0 12px}.duo a{display:inline-block;font-weight:600;padding:10px 0}
+.lean{perspective:1400px;margin-bottom:34px}.lean div{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,var(--rest)));transition:transform .25s ease-out}
+.lean div::before{content:"";position:absolute;inset:0;border-radius:12px;background:var(--coral);transform:translateZ(-50px)}.duo .lean img{margin:0;transform:translateZ(10px)}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo{grid-template-columns:minmax(0,1fr)}.duo article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 clamp(32px,6vw,88px);align-items:center}.duo h3{font-size:clamp(28px,3.4vw,38px)}.duo p{font-size:19px}.duo .lean{margin:0}
+@media(max-width:700px){.duo article{grid-template-columns:minmax(0,1fr);gap:34px}.duo p{font-size:17px}}
+</style>
+<section class="team band" id="founder"><div class="in"><h2>Meet the founder</h2>
+<div class="duo">
+<article><div class="lean" style="--rest:9deg"><div><img src="moshe.jpg" alt="Dr. Moshe Mash" width="900" height="900"></div></div><div><h3>Dr. Moshe Mash</h3><b>Founder, AI expert and innovator</b><p>You work directly with Dr. Moshe Mash, from the first conversation to the finished tool. He has about 15 years of experience in AI and machine learning, holds a Ph.D. from Ben-Gurion University, did his postdoctoral research at Carnegie Mellon’s Robotics Institute, and led language AI research at DICTA.</p><a href="https://moshemash.com/publications.html">Publications</a> &nbsp; <a href="https://www.moshemash.com">moshemash.com</a> &nbsp; <a href="https://www.linkedin.com/in/moshemash">LinkedIn</a></div></article>
+
+</div></div></section>
+
+<style>
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px clamp(32px,6vw,88px)}
+.talk dl{margin:28px 0 0}.talk dt{font-size:15px}.talk dd{margin:0 0 18px;font-weight:600;font-size:18px;overflow-wrap:anywhere}
+form{display:grid;gap:18px}label{display:grid;gap:7px;font-weight:600}
+input,textarea{width:100%;min-height:50px;padding:12px 14px;font:400 17px/1.45 'Libre Franklin',Arial,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:8px}textarea{min-height:150px;resize:vertical}
+form .btn{justify-self:start}#note{min-height:26px;font-size:15px}
+@media(max-width:900px){.talk{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:2px solid var(--line);padding-block:26px;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<section class="band" id="contact"><div class="in talk"><div><h2>Tell us about your data</h2>
+<dl><dt>Email</dt><dd><a href="mailto:moshemash@mashinnovateai.com">moshemash@mashinnovateai.com</a></dd><dt>Phone</dt><dd><a href="tel:+14126261676">+1 412-626-1676</a></dd><dt>Office hours</dt><dd>Monday to Friday, 9 a.m. to 8 p.m. Eastern</dd><dt>Location</dt><dd>Pittsburgh, PA</dd></dl></div>
+<form id="form"><label for="fname">Name<input id="fname" name="name" autocomplete="name" required></label><label for="femail">Email<input id="femail" name="email" type="email" autocomplete="email" required></label><label for="fmsg">What would you like to solve?<textarea id="fmsg" name="message" required></textarea></label><button class="btn">Write the email</button><p id="note" role="status">This opens a ready-to-send message in your email app.</p></form></div></section>
+</main>
+<footer><div class="in"><span>© 2026 MashInnovateAI. All rights reserved.</span><a href="#top">Back to top</a></div></footer>
+
+<script src="rent.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Each row of the logo: y, where the incoming line ends, dots [x, radius], inner line [from, to]
+const rows=[[269,474,[[421,6.5],[474,9]]],[283,457,[[457,7]]],[298,425,[[439,5.5],[453,7],[507,9.5]],[453,507]],[319,469,[[469,9.5],[491,6.5]]],[341,424,[[438,6.5],[460,9.5],[513,9.5]],[460,513]],[363,496,[[420,7],[496,9.5]]],[382,426,[[440,6],[458,9],[512,9.5]],[458,512]]];
+const starts=[210,-300,300,-300,170,-300,265];
+$('flow').innerHTML=rows.map(([y,end,dots,inner],i)=>{
+  const s=starts[i],ln=(a,b)=>`<path class="l" d="M${a} ${y}H${b}"/>`;
+  return ln(s,end)+(inner?ln(...inner):'')+(s>0?`<circle class="d" cx="${s}" cy="${y}" r="${6+i%3}"/>`:'')+dots.map(([x,r])=>`<circle class="d" cx="${x}" cy="${y}" r="${r}"/>`).join('')+(s<0?[0,1,2].map(k=>`<circle class="p" cx="${end}" cy="${y}" r="3.6" style="animation-delay:-${k*2.33+i*.6}s"/>`).join(''):'');
+}).join('');
+// Rent tool: each person's three values always add up to the rent
+const who=['Dana','Noam','Priya'],where=['Large room','Balcony room','Small room'],tint=['#46d3d8','#ff7a5f','#fff'],usd=x=>(x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US');
+let rs={rent:2400,share:[[.5,.29,.21],[.4,.4,.2],[.38,.32,.3]]};
+$('rent').innerHTML=`<label for="total" style="--c:#fff;margin-bottom:14px"><strong>Total rent</strong><input type="range" id="total" min="900" max="6000" step="100"><output id="ototal"></output></label>`+who.map((n,i)=>`<fieldset style="--c:${tint[i]}"><legend>${n}</legend>${where.map((w,r)=>`<label for="v${i}${r}">${w}<input type="range" id="v${i}${r}" min="0" max="1000"><output id="o${i}${r}"></output></label>`).join('')}</fieldset>`).join('');
+const split=()=>{
+  const {rent,share}=rs,v=share.map(a=>a.map(x=>x*rent)),{room,price}=splitRent(v,rent);
+  $('total').value=rent;$('ototal').textContent=usd(rent);
+  const even=a=>{const o=a.map(Math.floor);a.map((x,k)=>[x-o[k],k]).sort((p,q)=>q[0]-p[0]).slice(0,Math.round(rent-o[0]-o[1]-o[2])).forEach(([,k])=>o[k]++);return o};
+  const shown=v.map(even);
+  share.forEach((a,i)=>a.forEach((x,r)=>{$(`v${i}${r}`).value=Math.round(x*1000);$(`o${i}${r}`).textContent=usd(shown[i][r])}));
+  const own=where.map((_,r)=>room.indexOf(r)),p=even(own.map(i=>Math.max(0,price[i])));
+  $('deal').innerHTML=where.map((w,r)=>`<div style="--c:${tint[own[r]]}"><span>${w}</span><b>${usd(p[r])}</b><span>${who[own[r]]} (worth ${usd(shown[own[r]][r])})</span></div>`).join('');
+  window.rentDeal=own.map((i,r)=>({who:i,part:p[r]/rent}));
+};
+$('rent').addEventListener('input',e=>{
+  if(e.target.id=='total')rs.rent=+e.target.value;
+  else{const [i,r]=[+e.target.id[1],+e.target.id[2]],a=rs.share[i],x=e.target.value/1000,rest=1-a[r];
+    rs.share[i]=a.map((y,k)=>k==r?x:rest>1e-6?y/rest*(1-x):(1-x)/2)}
+  split();window.redraw3d?.()});
+split();
+const ids=['fname','femail','fmsg'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:ids.map(i=>$(i).value),rs}));
+hot?.ready?.(d=>{d?.v?.forEach((v,i)=>{if(v)$(ids[i]).value=v});if(d?.rs){rs=d.rs;split()}});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const empty=ids.find(i=>!$(i).value.trim());if(empty){$(empty).value='';$(empty).reportValidity();return}
+  const [n,m,t]=ids.map(i=>$(i).value.trim());
+  location.href=`mailto:moshemash@mashinnovateai.com?subject=${encodeURIComponent('Website inquiry from '+n)}&body=${encodeURIComponent(t+'\n\n'+n+'\n'+m)}`;
+  $('note').textContent='If your email app didn’t open, write to moshemash@mashinnovateai.com.';
+});
+}
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js"></script>
+</body></html>
